@@ -7,11 +7,11 @@ declare namespace data {
      *
      * Subscribe to `onAreasChange` of `data.Variant` to get notified about area changes.
      */
-    class Area extends SavedShape {
+    class Area extends Line {
         /**
          * Fill color of the area
          */
-        readonly fillColor: Color;
+        readonly fillColor?: Color;
 
         /**
          * Indicates if the area is filled

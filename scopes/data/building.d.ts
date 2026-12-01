@@ -92,13 +92,15 @@ declare namespace data {
          * Gets the current attribute values of this building
          *
          * Each entry carries its template and item, so no separate template lookup is needed.
+         * Loads the values from the server if they are not known yet. Rejects if they cannot be loaded within 10 seconds.
          */
         getAttributeValues(): Promise<AttributeValueEntry[]>;
 
         /**
          * Emits when an attribute value of this building changes
          *
-         * Passes the current attribute values of this building to the subscribers
+         * Passes the current attribute values of this building to the subscribers, and the values they replace as the second argument.
+         * Emits again on every change of the building's templates or values made in this session.
          */
         readonly onAttributeValuesChange: Event<AttributeValueEntry[], AttributeValueEntry[] | undefined>;
     }

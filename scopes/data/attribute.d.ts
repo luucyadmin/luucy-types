@@ -3,7 +3,8 @@ declare namespace data {
      * Value type of an attribute item
      *
      * - `STRING`, `MULTILINE`, `DATE`: `string`
-     * - `LINK`: `string`, a plain URL
+     * - `LINK`: `string`, a JSON list of `{ label, link }` objects, where every `link` is an http or https URL
+     *   (e.g. `[{"label":"Plan","link":"https://example.com/plan.pdf"}]`). A plain URL is rejected.
      * - `NUMBER`: `number`
      * - `BOOLEAN`: `boolean`
      * - `SELECT_SINGLE`: `string` (one of the item's `options`)
