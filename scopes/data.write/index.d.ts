@@ -4,8 +4,9 @@ declare namespace map {
          * Adds the colored area to a variant as a shape
          *
          * The shape will now be user editable and the plugin looses control over the object.
+         * Resolves once the shape is saved, with the saved area, so attribute values can be read and written right away.
          */
-        releaseToVariant(name: string): Promise<void>;
+        releaseToVariant(name: string): Promise<data.Area>;
 
         /**
          * Adds the colored area to a variant as a shape
@@ -20,8 +21,9 @@ declare namespace map {
          * Adds the line to a variant as a shape
          *
          * The shape will now be user editable and the plugin looses control over the object.
+         * Resolves once the shape is saved, with the saved line, so attribute values can be read and written right away.
          */
-        releaseToVariant(name: string): Promise<void>;
+        releaseToVariant(name: string): Promise<data.Line>;
     }
 
     interface Polygon {
@@ -29,8 +31,10 @@ declare namespace map {
          * Adds the polygon to a variant as a new shape
          *
          * The shape will now be user editable and the plugin looses control over the object.
+         * Resolves once the shape is saved. A polygon with a height is saved as a building, so it resolves with a `data.Building`;
+         * a polygon with height 0 is saved as an area, so it resolves with a `data.Area`.
          */
-        releaseToVariant(name: string): Promise<void>;
+        releaseToVariant(name: string): Promise<data.Building | data.Area>;
 
     }
 }

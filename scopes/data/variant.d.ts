@@ -147,5 +147,36 @@ declare namespace data {
          * Any data in this storage area will be bound to this variant.
          */
          readonly storage: StorageRouter;
+
+        /**
+         * Lines saved in this variant
+         */
+        readonly lines: Line[];
+
+        /**
+         * Emits when the lines of this variant change
+         */
+        readonly onLinesChange: Event<Line[], Line[] | undefined>;
+
+        /**
+         * Areas saved in this variant
+         */
+        readonly areas: Area[];
+
+        /**
+         * Emits when the areas of this variant change
+         */
+        readonly onAreasChange: Event<Area[], Area[] | undefined>;
+
+        /**
+         * Gets the attribute templates available in the workspace of this variant
+         *
+         * Fetch the templates first; their items define which values can be written.
+         *
+         * @example
+         * const [template] = await variant.getAvailableAttributeTemplates();
+         * const item = template.items.find(item => item.name === 'Year built');
+         */
+        getAvailableAttributeTemplates(): Promise<AttributeTemplate[]>;
     }
 }

@@ -19,7 +19,7 @@ declare namespace data {
         readonly name: string;
 
         /**
-         * The heading component in radian
+         * The heading component in radian. Setting it rotates the building in the map.
          */
         heading?: number;
 
@@ -87,5 +87,19 @@ declare namespace data {
          * Emits when usages in any block change
          */
         onBuildingUsagesChange: Event<BuildingUsage[], BuildingUsage[] | undefined>;
+
+        /**
+         * Gets the current attribute values of this building
+         *
+         * Each entry carries its template and item, so no separate template lookup is needed.
+         */
+        getAttributeValues(): Promise<AttributeValueEntry[]>;
+
+        /**
+         * Emits when an attribute value of this building changes
+         *
+         * Passes the current attribute values of this building to the subscribers
+         */
+        readonly onAttributeValuesChange: Event<AttributeValueEntry[], AttributeValueEntry[] | undefined>;
     }
 }

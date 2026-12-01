@@ -30,7 +30,9 @@ declare namespace data {
         anchorBlockindex: number | null;
 
         /**
-         * The heading component in radian
+         * Heading of the block in radian, relative to the building.
+         * The same value the properties panel shows for the block; the building heading is `Building.heading`.
+         * Setting it rotates the block in the map.
          */
         heading?: number;
 
