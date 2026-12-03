@@ -12,6 +12,9 @@
 /// <reference path="user-settings.d.ts" />
 /// <reference path="variant.d.ts" />
 /// <reference path="wall.d.ts" />
+/// <reference path="attribute.d.ts" />
+/// <reference path="line.d.ts" />
+/// <reference path="area.d.ts" />
 
 /**
  * The type of a `data.BuildingFloor`

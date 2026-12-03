@@ -1,3 +1,5 @@
+/// <reference path="attribute.d.ts" />
+
 declare namespace map {
     interface ColoredArea {
         /**
